@@ -335,19 +335,6 @@
         dot.classList.remove('is-hovering');
       }
     });
-
-    const magneticButtons = document.querySelectorAll('[data-magnetic]');
-    magneticButtons.forEach((btn) => {
-      btn.addEventListener('pointermove', (event) => {
-        const rect = btn.getBoundingClientRect();
-        const offsetX = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
-        const offsetY = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = '';
-      });
-    });
   }
 
   /**

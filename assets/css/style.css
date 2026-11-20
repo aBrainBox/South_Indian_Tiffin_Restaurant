@@ -994,6 +994,8 @@ textarea {
   .header-actions [data-theme-toggle],
   .header-actions [data-rtl-toggle] {
     display: inline-flex;
+    height: 44px;
+    min-height: 44px;
   }
 }
 
@@ -1004,6 +1006,9 @@ textarea {
 @media (min-width: 640px) {
   .header-cta {
     display: inline-flex;
+    height: 44px;
+    min-height: 44px;
+    padding-block: 0;
     padding-inline: 1.15rem;
     font-size: 0.88rem;
   }
@@ -2408,7 +2413,12 @@ textarea {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: var(--space-3);
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.snap-track::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 768px) {
@@ -3780,8 +3790,12 @@ textarea {
 }
 
 .faq-panel {
-  padding: 0 var(--space-3) var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
   border-top: 1px dashed var(--brass-border);
+}
+
+.faq-panel p:last-child {
+  margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
